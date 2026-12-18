@@ -57,7 +57,7 @@ def retornar_producto(id):
     return jsonify({"mensaje":"No hubo coincidencias"})
 
 
-@app.route("/productos", methods=["DELETE"])
+@app.route('/productos', methods=["DELETE"])
 def eliminar_productos():
     productos.clear()
     return jsonify({"mensaje":"Se eliminaron todos los productos"}), 200
@@ -87,4 +87,4 @@ def agregar_productos():
 
 #Inicio de la app
 if __name__ == "__main__":
-    app.run()
+    app.run(debug=True)
