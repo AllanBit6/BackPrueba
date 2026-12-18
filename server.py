@@ -8,6 +8,9 @@ productos = [
     {"id": 3, "nombre": "Producto 3", "cantidad": 8, "precio": 14.99},
 ]
 
+personas =[
+    
+]
 
 #Requisitos de CORS
 @app.after_request
@@ -87,13 +90,27 @@ def agregar_productos():
     productos.append(producto)
     return jsonify(producto), 201
 
+@app.route("/personas", methods=["GET"])
+def retornar_personas():
+    return jsonify(personas), 200
 
+@app.route("/personas/<nombre>", methods=["GET"])
+def retornar_persona(nombre):
+    for persona in personas:
+        if persona["nombre"] == nombre:
+            return jsonify(persona), 200
+    return jsonify({"mensaje":"No hubo coincidencias"}), 404
 
+@app.route("/personas", methods=["POST"])
+def agregar_persona():
+    datos = request.get_json()
 
-
-
-
-
+    persona = {
+        "nombre": datos["nombre"],
+        "edad": datos["edad"]
+    }
+    personas.append(persona)
+    return jsonify(persona), 201
 
 #Inicio de la app
 if __name__ == "__main__":
