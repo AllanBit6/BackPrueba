@@ -1,5 +1,3 @@
-import os
-
 from flask import Flask, jsonify, request
 
 app = Flask(__name__)
@@ -21,9 +19,46 @@ def cors(response):
 
 
 #Endpoints
+
+@app.route('/', methods=['GET'])
+def home():
+    return(
+        '''
+        <div>
+            <h1>SAludoo</h1>
+        </div>
+        '''
+    )
+
+
+
+@app.route('/saludo', methods=["GET"])
+def saludar():
+
+    saludo = {
+        "mensaje":"Hola mundo"
+    }
+
+    return jsonify(saludo), 200
+
+
 @app.route("/productos", methods=["GET"])
 def retornar_productos():
-    return jsonify(productos)
+    return jsonify(productos), 200
+
+
+@app.route('/productos/<id>', methods=["GET"])
+def retornar_producto(id):
+
+    for producto in productos:
+        if producto["id"] == int(id):
+            return jsonify(producto)
+
+    return jsonify({"mensaje":"No hubo coincidencias"})
+
+
+
+
 
 @app.route("/productos", methods=["POST"])
 def agregar_productos():
@@ -38,6 +73,14 @@ def agregar_productos():
 
     productos.append(producto)
     return jsonify(producto), 201
+
+
+
+
+
+
+
+
 
 #Inicio de la app
 if __name__ == "__main__":
