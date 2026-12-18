@@ -68,7 +68,7 @@ def eliminar_producto(id):
     for producto in productos:
         if producto["id"] == int(id):
             productos.remove(producto)
-            return jsonify({"mensaje":f"Se elimino el producto {productos}"}), 200
+            return jsonify({"mensaje":f"Se elimino el producto {producto}"}), 200
 
     return jsonify({"mensaje":"No hubo coincidencias"})
 
