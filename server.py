@@ -62,6 +62,16 @@ def eliminar_productos():
     productos.clear()
     return jsonify({"mensaje":"Se eliminaron todos los productos"}), 200
 
+@app.route('/productos/<id>', methods=["DELETE"])
+def eliminar_producto(id):
+
+    for producto in productos:
+        if producto["id"] == int(id):
+            productos.remove(producto)
+            return jsonify({"mensaje":f"Se elimino el producto {productos}"}), 200
+
+    return jsonify({"mensaje":"No hubo coincidencias"})
+
 
 @app.route("/productos", methods=["POST"])
 def agregar_productos():
