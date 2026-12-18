@@ -57,7 +57,10 @@ def retornar_producto(id):
     return jsonify({"mensaje":"No hubo coincidencias"})
 
 
-
+@app.route("/productos", methods=["DELETE"])
+def eliminar_productos():
+    productos.clear()
+    return jsonify({"mensaje":"Se eliminaron todos los productos"}), 200
 
 
 @app.route("/productos", methods=["POST"])
